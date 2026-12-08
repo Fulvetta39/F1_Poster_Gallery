@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>大奖赛海报馆</title>
 <meta name="claude:search" content="A gallery of minimalist posters for 43 classic Formula 1 Grand Prix races from 1988 to 2026. Pick any driver in a race, not only the winner, and the poster shows their finish, grid slot, gap, pit-stop laps on a lap ruler and a grid-to-finish chart. Nine layouts including a timing tower and a lap grid, ten colourways and a signature line; save as a print-size PNG or SVG. Looks like a Swiss-style print shop or a rack of travel posters.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;900&text=%E5%A4%A7%E5%A5%96%E8%B5%9B%E6%B5%B7%E6%8A%A5%E9%A6%86&display=swap">
 <style id="ff">@font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;src:url(data:font/woff2;base64,__FONT__) format("woff2")}</style>
 <style>
 /* VOICE  hushed occasion: a print shop wall of race posters, design-led, little chrome
@@ -21,10 +20,10 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Archivo","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
 button,select,input{font:inherit;color:inherit}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px max(4vw,16px) 6px}
-.wm{margin:0;display:flex;align-items:center;gap:12px;font-family:"Noto Sans SC","PingFang SC",sans-serif;line-height:1;font-size:clamp(26px,3vw,36px);letter-spacing:.02em}
-.wm b{font-weight:900;font-style:normal;transform:skewX(-10deg);display:inline-block;letter-spacing:-.02em}
-.wm i{display:inline-block;width:.34em;height:.34em;background:#d0281c;transform:skewX(-10deg)}
-.wm span{font-weight:300;letter-spacing:.32em}
+.wm{margin:0;display:flex;align-items:center;gap:.28em;font-family:"Archivo",sans-serif;line-height:1;font-size:clamp(22px,2.6vw,32px);transform:skewX(-12deg);transform-origin:left bottom}
+.wm i{display:inline-block;width:.9em;height:.62em;background:repeating-linear-gradient(to bottom,#e10600 0 .12em,transparent .12em .25em);margin-right:.08em}
+.wm b{font-weight:900;font-stretch:125%;letter-spacing:-.01em}
+.wm span{font-weight:400;font-stretch:125%;letter-spacing:.02em}
 .count{font-variant-numeric:tabular-nums;font-size:15px;color:var(--mute);white-space:nowrap}
 .rack{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .rack::-webkit-scrollbar{display:none}
@@ -96,7 +95,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </style>
 </head>
 <body>
-<header class="top"><h1 class="wm"><b>大奖赛</b><i></i><span>海报馆</span></h1><span class="count" id="count"></span></header>
+<header class="top"><h1 class="wm" aria-label="Poster Gallery"><i></i><b>POSTER</b><span>GALLERY</span></h1><span class="count" id="count"></span></header>
 <main>
 <div class="rack" id="rack" tabindex="0" aria-label="海报"></div>
 <div class="bar">
