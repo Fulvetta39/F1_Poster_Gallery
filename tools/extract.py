@@ -21,6 +21,39 @@ for y,g in want:
         d=drv[x["driverId"]];c=con[x["constructorId"]];e=eng.get(x["engineManufacturerId"],{}).get("name","")
         team=c["name"] if (not e or e==c["name"]) else (f'{c["name"]}-{e[len(c["name"]):].strip()}' if e.startswith(c["name"]+" ") else f'{c["name"]}-{e}')
         L.append({"ab":d["abbreviation"],"id":x["driverId"],"n":d["firstName"]+" "+d["lastName"],"ln":d["lastName"],"no":x["driverNumber"],"t":team,"tf":c["name"],"pos":x["positionText"],"pn":int(x["positionNumber"]) if x["positionNumber"] else None,"grid":x["gridPositionText"] or "","laps":int(x["laps"] or 0),"time":x["time"] or "","gap":x["gap"] or "","gl":x["gapLaps"] or "","why":x["reasonRetired"] or "","pts":x["points"] or "","pit":stops.get(x["driverId"],[]),"cp":st.get(x["driverId"],("",""))[0],"cpp":st.get(x["driverId"],("",""))[1]})
-    out[f"{y}-{g}"]={"laps":int(r["laps"]),"pitdata":bool(stops),"res":L}
+    out[f"{y}-{g}"]={"rid":rid,"laps":int(r["laps"]),"pitdata":bool(stops),"res":L}
     w=L[0];print(y,g,r["circuitId"],r["laps"],r["distance"],r["date"],"|",*[f'{x["pos"]}:{x["n"]}({x["t"]},g{x["grid"]},{x["gap"] or x["time"]},{x["why"]},cp{x["cp"]}/{x["cpp"]})' for x in L[:4]],file=sys.stderr)
+
+# careers: one code per race entry, seasons split by "|"
+need={x["id"] for v in out.values() for x in v["res"]}
+rid2={r["id"]:r for r in races.values()}
+byd={}
+for x in res:
+    if x["driverId"] in need: byd.setdefault(x["driverId"],[]).append(x)
+car={}
+def code(x):
+    p=x["positionText"]
+    if p in ("DNQ","DNPQ","DNS","EX","NQ","NPQ"): return "X"
+    if p=="1": return "W"
+    if p in ("2","3"): return "P"
+    if p.isdigit(): return "S" if x["points"] and float(x["points"])>0 else "F"
+    return "D"
+for d,L in byd.items():
+    L.sort(key=lambda x:(rid2[x["raceId"]]["date"],int(x["positionDisplayOrder"])))
+    seen=set();L2=[]
+    for x in L:
+        if x["raceId"] in seen: continue
+        seen.add(x["raceId"]);L2.append(x)
+    segs=[];cur=None;idx={}
+    for i,x in enumerate(L2):
+        y=rid2[x["raceId"]]["year"]
+        if y!=cur: segs.append([y,""]);cur=y
+        segs[-1][1]+=code(x);idx[x["raceId"]]=i
+    dd=drv[d]
+    car[d]={"dob":dd["dateOfBirth"],"nat":dd["nationalityCountryId"],"s":[[int(y),c] for y,c in segs]}
+    for k,v in out.items():
+        for r in v["res"]:
+            if r["id"]==d: r["ci"]=idx.get(v["rid"])
+for v in out.values(): v.pop("rid",None)
+out["__careers"]=car
 json.dump(out,open(sys.argv[2],"w"),ensure_ascii=False,separators=(",",":"))

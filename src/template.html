@@ -19,56 +19,62 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Archivo","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
 button,select,input{font:inherit;color:inherit}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px max(4vw,16px) 6px}
-.wm{margin:0;display:flex;align-items:center;gap:.28em;font-family:"Archivo",sans-serif;line-height:1;font-size:clamp(22px,2.6vw,32px);transform:skewX(-12deg);transform-origin:left bottom}
-.wm i{display:inline-block;width:.9em;height:.62em;background:repeating-linear-gradient(to bottom,#e10600 0 .12em,transparent .12em .25em);margin-right:.08em}
-.wm b{font-weight:900;font-stretch:125%;letter-spacing:-.01em}
-.wm span{font-weight:400;font-stretch:125%;letter-spacing:.02em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(4vw,16px) 2px}
+.wm{margin:0;line-height:0}
+.wmk{display:block;height:clamp(18px,2.2vw,26px);width:auto}
 .count{font-variant-numeric:tabular-nums;font-size:15px;color:var(--mute);white-space:nowrap}
 .rack{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .rack::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;grid-template-columns:auto minmax(0,380px);justify-content:center;align-items:start;gap:clamp(24px,4vw,64px);padding:14px max(4vw,16px) 22px}
-.poster{height:min(calc(100svh - 190px),920px);min-height:460px;aspect-ratio:900/1273;box-shadow:0 1px 2px rgba(0,0,0,.18),0 14px 30px -18px rgba(0,0,0,.45);position:sticky;top:14px}
+.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;grid-template-columns:auto minmax(0,400px);justify-content:center;align-items:center;gap:clamp(24px,4vw,56px);padding:10px max(4vw,16px) 14px}
+.poster{height:min(calc(100svh - 170px),920px);aspect-ratio:900/1273;box-shadow:0 1px 2px rgba(0,0,0,.18),0 14px 30px -18px rgba(0,0,0,.45)}
 .poster svg{display:block;width:100%;height:100%}
-.cap .yr{font-size:14px;color:var(--mute);margin:4px 0 2px}
-.cap h2{margin:0 0 10px;font-size:clamp(28px,3vw,36px);line-height:1.08;letter-spacing:-.02em;font-weight:800}
-.cap .story{margin:0 0 8px;font-size:16px}
-.cap .ctx{margin:0 0 8px;font-size:14px;color:var(--mute)}
-.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line);margin:14px 0 10px}
-.stat div{padding:8px 0 10px}
-.stat div+div{border-left:1px solid var(--line);padding-left:14px}
-.stat span{display:block;font-size:13px;color:var(--mute)}
-.stat b{display:block;font-size:30px;line-height:1.1;font-weight:800;font-stretch:88%;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.cap dl{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;margin:0 0 18px;font-size:14px}
-.cap dt{color:var(--mute)}
-.cap dd{margin:0;font-variant-numeric:tabular-nums}
-.cz{display:grid;gap:6px;padding:16px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
-.lb{font-size:13px;color:var(--mute);margin-top:6px}
-.lb:first-child{margin-top:0}
+.cap{display:grid;gap:14px;align-content:safe center;max-height:100%;overflow:auto;scrollbar-width:none}
+.cap::-webkit-scrollbar{display:none}
+.cap .yr{font-size:14px;color:var(--mute);margin:0}
+.cap h2{margin:0 0 6px;font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.02em;font-weight:800}
+.cap .story{margin:0;font-size:15px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.stat{display:grid;grid-template-columns:auto auto minmax(0,1.4fr) auto;gap:0;border-top:1.5px solid var(--ink);margin-top:12px}
+.stat div{padding:6px 14px 0 0}
+.stat div+div{border-left:1px solid var(--line);padding-left:12px}
+.stat span{display:block;font-size:12.5px;color:var(--mute)}
+.stat b{display:block;font-size:26px;line-height:1.15;font-weight:800;font-stretch:88%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat b.sm{font-size:17px;line-height:1.75;white-space:normal;overflow-wrap:anywhere}
+.cz{display:grid;gap:12px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .selw{position:relative}
 .selw::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
-.dsel{height:44px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 36px 0 12px;font-size:15px;appearance:none;cursor:pointer}
+.dsel{height:42px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 36px 0 12px;font-size:15px;appearance:none;cursor:pointer}
 .dsel option{color:#151515;background:#fff}
-.lay{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
-.lay button{border:0;background:none;padding:0;cursor:pointer;font-size:12px;color:var(--mute);display:grid;gap:4px;justify-items:center}
-.lay .pv{display:block;width:100%;aspect-ratio:900/1273;outline:1px solid var(--line);outline-offset:0;transition:outline-color .15s,transform .15s}
+.lay{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.lay button{border:0;background:none;padding:0;cursor:pointer;font-size:10.5px;letter-spacing:-.02em;color:var(--mute);display:grid;gap:3px;justify-items:center;white-space:nowrap}
+.lay .pv{display:block;width:100%;aspect-ratio:900/1273;outline:1px solid var(--line);transition:transform .15s}
 .lay .pv svg{display:block;width:100%;height:100%}
 .lay button:hover .pv{transform:translateY(-2px)}
 .lay button[aria-pressed=true]{color:var(--ink);font-weight:700}
 .lay button[aria-pressed=true] .pv{outline:2px solid var(--ink);outline-offset:2px}
-.sw{display:flex;flex-wrap:wrap;gap:8px}
-.sw button{width:26px;height:36px;border:0;padding:0;cursor:pointer;background:linear-gradient(to bottom,var(--g) 0 64%,var(--a) 64% 82%,var(--g) 82%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .15s}
+.sw{display:flex;gap:7px}
+.sw button{flex:1;height:30px;border:0;padding:0;cursor:pointer;background:linear-gradient(to bottom,var(--g) 0 62%,var(--a) 62% 80%,var(--g) 80%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .15s}
 .sw button:hover{transform:translateY(-2px)}
 .sw button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
-.sig{height:44px;width:100%;border:0;border-bottom:1.5px solid var(--line);border-radius:0;background:transparent;padding:0 2px;font-size:16px}
+.acts{display:flex;gap:10px;align-items:center}
+.sig{flex:1;height:42px;border:0;border-bottom:1.5px solid var(--line);border-radius:0;background:transparent;padding:0 2px;font-size:16px}
 .sig:focus{border-bottom-color:var(--ink);outline:none}
-.acts{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:12px}
-.btn{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-weight:600;font-size:15px}
-.lnk{border:0;background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;cursor:pointer;font-size:14px;padding:10px 2px}
+.btn{min-height:42px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-weight:600;font-size:15px;flex:none}
+.acts2{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:-6px}
+.lnk{border:0;background:none;color:var(--mute);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;cursor:pointer;font-size:13px;padding:6px 0}
 .btn:hover{opacity:.86}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
-.msg{font-size:13px;color:var(--mute);min-height:1.4em;margin:0}
+.msg{font-size:13px;color:var(--mute)}
+.credit{margin:0;font-size:12px;color:var(--mute);flex:none;max-width:34ch;line-height:1.45;text-align:right}
+.credit a{color:inherit}
+@media (min-width:901px) and (min-height:560px){
+html,body{height:100%}
+body{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+main{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.rack{min-height:0}
+.slide{min-height:0;height:100%}
+.poster{height:100%;max-height:920px;align-self:center}
+}
 .bar{display:flex;align-items:center;gap:14px;padding:0 max(4vw,16px) 8px}
 .nav{display:flex;gap:8px}
 .nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center}
@@ -80,30 +86,33 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .thumbs button:hover{opacity:.9}
 .thumbs svg{display:block;width:100%;height:100%}
 .empty{padding:80px 20px;text-align:center;color:var(--mute);flex:0 0 100%}
-.foot{padding:14px max(4vw,16px) 26px;color:var(--mute);font-size:13px;margin-top:4px}
-.foot a{color:inherit}
 .trk{stroke-dasharray:1;stroke-dashoffset:0}
 .on .trk{animation:draw 1.6s cubic-bezier(.6,.05,.25,1) both}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.on .trk{animation:none}.thumbs button{transition:none}}
+@media (max-height:760px) and (min-width:901px){.cap .story{-webkit-line-clamp:2}.cap{gap:10px}.cz{gap:10px;padding:12px}.cap h2{font-size:26px}}
 @media (max-width:900px){
-.slide{grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start;gap:20px}
-.poster{height:auto;width:min(100%,520px,calc((100svh - 170px)*0.707));min-height:0;position:static}
-.cap{width:min(100%,520px)}
+.lay{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px}.lay button{font-size:12px}
+.slide{grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start;gap:18px}
+.poster{height:auto;width:min(100%,520px,calc((100svh - 150px)*0.707))}
+.cap{width:min(100%,520px);max-height:none;overflow:visible}
+.bar{flex-wrap:wrap}.credit{text-align:left;max-width:none;width:100%}
 }
-@media (max-width:600px){.thumbs button{width:38px}.lay{grid-template-columns:repeat(5,minmax(0,1fr))}}
+}
+@media (max-width:600px){.thumbs button{width:38px}}
 </style>
 </head>
 <body>
-<header class="top"><h1 class="wm" aria-label="Poster Gallery"><i></i><b>POSTER</b><span>GALLERY</span></h1><span class="count" id="count"></span></header>
+<header class="top"><h1 class="wm"><svg class="wmk" viewBox="-14 -1 174.8 12" role="img" aria-label="Poster Gallery"><g transform="skewX(-14) translate(2.5 0)"><g fill="#e10600"><rect x="-13" y="0" width="9" height="2.2"/><rect x="-11" y="3.9" width="7" height="2.2"/><rect x="-9" y="7.8" width="5" height="2.2"/></g><g fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-linecap="butt"><path transform="translate(0.00 0)" d="M1.35 10 V3.95 A2.6 2.6 0 0 1 3.95 1.35 H7.050000000000001 A2.6 2.6 0 0 1 9.65 3.95 V3.4 A2.6 2.6 0 0 1 7.05 6.00 H1.35" stroke-width="2.7"/><path transform="translate(12.70 0)" d="M1.35 3.95 A2.6 2.6 0 0 1 3.95 1.35 H7.050000000000001 A2.6 2.6 0 0 1 9.65 3.95 V6.050000000000001 A2.6 2.6 0 0 1 7.05 8.65 H3.95 A2.6 2.6 0 0 1 1.35 6.05 Z" stroke-width="2.7"/><path transform="translate(25.40 0)" d="M11 1.35 H3.95 A2.6 2.6 0 0 0 1.35 3.95 V2.6999999999999997 A2.6 2.6 0 0 0 3.95 5.30 H7.050000000000001 A2.6 2.6 0 0 1 9.65 7.90 V6.050000000000001 A2.6 2.6 0 0 1 7.05 8.65 H0" stroke-width="2.7"/><path transform="translate(38.10 0)" d="M0 1.35 H9.02 M4.51 1.35 V10" stroke-width="2.7"/><path transform="translate(48.82 0)" d="M9.02 1.35 H3.95 A2.6 2.6 0 0 0 1.35 3.95 V6.050000000000001 A2.6 2.6 0 0 0 3.95 8.65 H9.02 M1.35 5.3 H7.396399999999999" stroke-width="2.7"/><path transform="translate(59.54 0)" d="M1.35 10 V3.95 A2.6 2.6 0 0 1 3.95 1.35 H7.050000000000001 A2.6 2.6 0 0 1 9.65 3.95 V3.4 A2.6 2.6 0 0 1 7.05 6.00 H1.35 M5.5 6.0 L9.65 8.450000000000001 V10" stroke-width="2.7"/><path transform="translate(75.44 0)" d="M11 0.575 H3.175 A2.6 2.6 0 0 0 0.57 3.17 V6.825000000000001 A2.6 2.6 0 0 0 3.17 9.43 H7.825000000000001 A2.6 2.6 0 0 0 10.43 6.83 V5.3 H5.5" stroke-width="1.15"/><path transform="translate(88.34 0)" d="M0.575 10 V3.175 A2.6 2.6 0 0 1 3.17 0.57 H7.825000000000001 A2.6 2.6 0 0 1 10.43 3.17 V10 M0.575 5.8 H10.425" stroke-width="1.15"/><path transform="translate(101.24 0)" d="M0.575 0 V6.825000000000001 A2.6 2.6 0 0 0 3.17 9.43 H9.02" stroke-width="1.15"/><path transform="translate(112.16 0)" d="M0.575 0 V6.825000000000001 A2.6 2.6 0 0 0 3.17 9.43 H9.02" stroke-width="1.15"/><path transform="translate(123.08 0)" d="M9.02 0.575 H3.175 A2.6 2.6 0 0 0 0.57 3.17 V6.825000000000001 A2.6 2.6 0 0 0 3.17 9.43 H9.02 M0.575 5.3 H7.396399999999999" stroke-width="1.15"/><path transform="translate(134.00 0)" d="M0.575 10 V3.175 A2.6 2.6 0 0 1 3.17 0.57 H7.825000000000001 A2.6 2.6 0 0 1 10.43 3.17 V3.4 A2.6 2.6 0 0 1 7.83 6.00 H0.575 M5.5 6.0 L10.425 9.225000000000001 V10" stroke-width="1.15"/><path transform="translate(146.90 0)" d="M0.575 0 V2.4 A2.6 2.6 0 0 0 3.17 5.00 H5.845000000000001 A2.6 2.6 0 0 0 8.45 2.40 V0 M4.51 5 V10" stroke-width="1.15"/></g></g></svg></h1><span class="count" id="count"></span></header>
 <main>
 <div class="rack" id="rack" tabindex="0" aria-label="海报"></div>
 <div class="bar">
 <div class="nav"><button id="prev" aria-label="上一张"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 3 5 9l6 6"/></svg></button><button id="next" aria-label="下一张"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7 3 6 6-6 6"/></svg></button></div>
 <div class="thumbs" id="thumbs" aria-label="全部海报"></div>
+<p class="credit">数据 <a href="https://github.com/f1db/f1db">F1DB</a>（CC BY 4.0）· 赛道轮廓 <a href="https://github.com/bacinger/f1-circuits">bacinger/f1-circuits</a>（MIT），均为现行布局 · 非官方作品</p>
 </div>
 </main>
-<footer class="foot">数据 <a href="https://github.com/f1db/f1db">F1DB</a>（CC BY 4.0）· 赛道轮廓 <a href="https://github.com/bacinger/f1-circuits">bacinger/f1-circuits</a>（MIT），均为现行布局 · 非官方作品</footer>
+
 <script>
 {
 const T=__TRACKS__;
@@ -112,7 +121,7 @@ red:["#c62a1f","#fbf5ec","#ffd2c4"],paper:["#f3efe6","#151515","#d0281c"],green:
 black:["#161616","#f1ece1","#ea4a32"],ochre:["#e3b13a","#161616","#9e1f14"],slate:["#3a4047","#f1ece1","#ff7a59"],orange:["#ec6a2c","#161616","#ffffff"],
 cobalt:["#2445a6","#f3efe6","#ffb4a2"],pink:["#f1beb8","#1a1414","#b3261e"]};
 const PN={red:"信号红",paper:"纸白",green:"赛车绿",sky:"雨天蓝",black:"夜黑",ochre:"赭黄",slate:"沥青灰",orange:"荷兰橙",cobalt:"钴蓝",pink:"粉"};
-const ST=[["classic","经典"],["speed","速度"],["tower","竖排"],["over","叠印"],["name","车手名"],["number","车号"],["slope","名次线"],["board","成绩榜"],["laps","圈格"]];
+const ST=[["classic","经典"],["speed","速度"],["tower","竖排"],["over","叠印"],["name","车手名"],["number","车号"],["slope","名次线"],["board","成绩榜"],["career","生涯"],["mate","队友"]];
 const R=[
 {y:1988,c:"jp-1962",pal:"red",st:"classic",gp:"Japanese Grand Prix",cn:"日本大奖赛",track:"Suzuka International Racing Course",tcn:"铃鹿",date:"30 October 1988",dcn:"1988 年 10 月 30 日",win:"Ayrton Senna",sn:"Senna",team:"McLaren-Honda",tf:"McLaren",grid:1,laps:51,km:298.860,time:"1:33:26.173",gap:"+13.363 s",p2:"Alain Prost",fl:"Senna 1:46.326",line:"Eighth win of the season seals Senna's first world title.",story:"塞纳拿下本赛季第八胜，刷新当时的单季胜场纪录，也锁定了个人第一个世界冠军。"},
 {y:1992,c:"mc-1929",pal:"paper",st:"name",gp:"Monaco Grand Prix",cn:"摩纳哥大奖赛",track:"Circuit de Monaco",tcn:"蒙特卡洛",date:"31 May 1992",dcn:"1992 年 5 月 31 日",win:"Ayrton Senna",sn:"Senna",team:"McLaren-Honda",tf:"McLaren",grid:3,laps:78,km:259.584,time:"1:50:59.372",gap:"+0.215 s",p2:"Nigel Mansell",fl:"Mansell 1:21.598",line:"Holds off Mansell by 0.215 s for a fifth Monaco win.",story:"曼塞尔换胎后一路追到塞纳车尾，最后几圈贴身紧逼，塞纳以 0.215 秒守住，第五次赢下摩纳哥，追平格雷厄姆·希尔的纪录。"},
@@ -142,7 +151,7 @@ const R=[
 {k:"2021-italy",y:2021,c:"it-1922",pal:"orange",st:"number",gp:"Italian Grand Prix",cn:"意大利大奖赛",track:"Autodromo Nazionale Monza",tcn:"蒙扎",date:"12 September 2021",dcn:"2021 年 9 月 12 日",km:306.720,laps:53,line:"McLaren's first one-two since 2010, led home by Ricciardo.",story:"维斯塔潘和汉密尔顿在第一减速弯相撞双双退赛，里卡多从第 2 位起跑领跑全场，带领迈凯伦拿下 2010 年以来第一个一二名。"},
 {k:"2021-sao-paulo",y:2021,c:"br-1940",pal:"green",st:"slope",gp:"São Paulo Grand Prix",cn:"圣保罗大奖赛",track:"Autódromo José Carlos Pace",tcn:"英特拉格斯",date:"14 November 2021",dcn:"2021 年 11 月 14 日",km:305.909,laps:71,line:"From tenth on the grid, through the field, past Verstappen.",story:"周末连遭处罚，汉密尔顿从第 10 位起跑一路追击，第 59 圈超越维斯塔潘取胜，把冠军争夺拖到了最后。"},
 {k:"2022-bahrain",y:2022,c:"bh-2002",pal:"red",st:"classic",gp:"Bahrain Grand Prix",cn:"巴林大奖赛",track:"Bahrain International Circuit",tcn:"萨基尔",date:"20 March 2022",dcn:"2022 年 3 月 20 日",km:308.238,laps:57,line:"First race of the ground-effect era: pole, win, Ferrari one-two.",story:"新规则地面效应时代的第一场比赛，勒克莱尔杆位取胜，两辆红牛末段相继退赛，法拉利包揽一二名。"},
-{k:"2022-great-britain",y:2022,c:"gb-1948",pal:"paper",st:"laps",gp:"British Grand Prix",cn:"英国大奖赛",track:"Silverstone Circuit",tcn:"银石",date:"3 July 2022",dcn:"2022 年 7 月 3 日",km:306.198,laps:52,line:"Pole, a red flag, a late safety car, and a first career win.",story:"起步后周冠宇翻车引发红旗，塞恩斯从杆位出发，在最后的安全车重启后抓住机会，拿下生涯首胜。"},
+{k:"2022-great-britain",y:2022,c:"gb-1948",pal:"paper",st:"mate",gp:"British Grand Prix",cn:"英国大奖赛",track:"Silverstone Circuit",tcn:"银石",date:"3 July 2022",dcn:"2022 年 7 月 3 日",km:306.198,laps:52,line:"Pole, a red flag, a late safety car, and a first career win.",story:"起步后周冠宇翻车引发红旗，塞恩斯从杆位出发，在最后的安全车重启后抓住机会，拿下生涯首胜。"},
 {k:"2022-japan",y:2022,c:"jp-1962",pal:"black",st:"over",gp:"Japanese Grand Prix",cn:"日本大奖赛",track:"Suzuka International Racing Course",tcn:"铃鹿",date:"9 October 2022",dcn:"2022 年 10 月 9 日",km:162.296,laps:28,line:"Twenty-eight laps in the rain, and a second world title.",story:"大雨让比赛中断两个多小时，最终只跑了 28 圈。维斯塔潘杆位取胜，勒克莱尔赛后被罚退到第三，维斯塔潘就此锁定第二个世界冠军。"},
 {k:"2022-sao-paulo",y:2022,c:"br-1940",pal:"slate",st:"name",gp:"São Paulo Grand Prix",cn:"圣保罗大奖赛",track:"Autódromo José Carlos Pace",tcn:"英特拉格斯",date:"13 November 2022",dcn:"2022 年 11 月 13 日",km:305.879,laps:71,line:"A first win, and Mercedes' only one of 2022.",story:"拉塞尔从杆位出发领跑到终点，队友汉密尔顿第二，这是拉塞尔的生涯首胜，也是梅赛德斯 2022 年唯一的一场胜利。"},
 {k:"2023-las-vegas",y:2023,c:"us-2023",pal:"pink",st:"speed",gp:"Las Vegas Grand Prix",cn:"拉斯维加斯大奖赛",track:"Las Vegas Strip Circuit",tcn:"拉斯维加斯",date:"19 November 2023",dcn:"2023 年 11 月 19 日",km:309.958,laps:50,line:"Saturday night on the Strip: a five-second penalty, and still the win.",story:"F1 时隔 41 年回到拉斯维加斯，比赛在周六深夜开跑。维斯塔潘起步被罚 5 秒，仍一路追回取胜；勒克莱尔最后一圈超越佩雷兹拿到第二。"},
@@ -150,7 +159,7 @@ const R=[
 {k:"2024-sao-paulo",y:2024,c:"br-1940",pal:"black",st:"slope",gp:"São Paulo Grand Prix",cn:"圣保罗大奖赛",track:"Autódromo José Carlos Pace",tcn:"英特拉格斯",date:"3 November 2024",dcn:"2024 年 11 月 3 日",km:297.261,laps:69,line:"From 17th in the rain to the win, 19 seconds clear.",story:"因换引擎从第 17 位起跑，维斯塔潘在大雨中连续超车，最终领先 19 秒取胜，阿尔派两车包揽二三名。"},
 {k:"2024-las-vegas",y:2024,c:"us-2023",pal:"slate",st:"number",gp:"Las Vegas Grand Prix",cn:"拉斯维加斯大奖赛",track:"Las Vegas Strip Circuit",tcn:"拉斯维加斯",date:"24 November 2024",dcn:"2024 年 11 月 24 日",km:309.958,laps:50,line:"Russell wins from pole; fifth place makes Verstappen a four-time champion.",story:"拉塞尔杆位到终点，汉密尔顿从第 10 位追到第二，梅赛德斯一二名；维斯塔潘第五完赛，提前锁定第四个世界冠军。"},
 {k:"2024-abu-dhabi",y:2024,c:"ae-2009",pal:"orange",st:"classic",gp:"Abu Dhabi Grand Prix",cn:"阿布扎比大奖赛",track:"Yas Marina Circuit",tcn:"亚斯码头",date:"8 December 2024",dcn:"2024 年 12 月 8 日",km:306.183,laps:58,line:"Pole to flag, and McLaren's first constructors' title since 1998.",story:"诺里斯杆位到终点取胜，迈凯伦拿下 1998 年以来第一个车队世界冠军；勒克莱尔从第 19 位追到第三。"},
-{k:"2025-monaco",y:2025,c:"mc-1929",pal:"green",st:"laps",gp:"Monaco Grand Prix",cn:"摩纳哥大奖赛",track:"Circuit de Monaco",tcn:"蒙特卡洛",date:"25 May 2025",dcn:"2025 年 5 月 25 日",km:260.286,laps:78,line:"The first Monaco race with two compulsory stops, won from pole.",story:"这一年摩纳哥首次强制每车至少进站两次，诺里斯从杆位出发守住领先，赢下摩纳哥。"},
+{k:"2025-monaco",y:2025,c:"mc-1929",pal:"green",st:"career",gp:"Monaco Grand Prix",cn:"摩纳哥大奖赛",track:"Circuit de Monaco",tcn:"蒙特卡洛",date:"25 May 2025",dcn:"2025 年 5 月 25 日",km:260.286,laps:78,line:"The first Monaco race with two compulsory stops, won from pole.",story:"这一年摩纳哥首次强制每车至少进站两次，诺里斯从杆位出发守住领先，赢下摩纳哥。"},
 {k:"2025-great-britain",y:2025,c:"gb-1948",pal:"sky",st:"slope",gp:"British Grand Prix",cn:"英国大奖赛",track:"Silverstone Circuit",tcn:"银石",date:"6 July 2025",dcn:"2025 年 7 月 6 日",km:306.198,laps:52,line:"A first home win for Norris; Hülkenberg third from 19th.",story:"湿地开局的银石，诺里斯第一次赢下主场英国大奖赛；许尔肯伯格从第 19 位起跑拿到第三，这是他职业生涯第一个领奖台。"},
 {k:"2025-abu-dhabi",y:2025,c:"ae-2009",pal:"orange",st:"name",gp:"Abu Dhabi Grand Prix",cn:"阿布扎比大奖赛",track:"Yas Marina Circuit",tcn:"亚斯码头",date:"7 December 2025",dcn:"2025 年 12 月 7 日",km:306.183,laps:58,line:"Verstappen wins the race; third place makes Norris champion by two points.",story:"三人带着冠军希望来到最后一站。维斯塔潘杆位取胜，但诺里斯拿到第三，以 423 比 421 的两分优势成为 2025 年世界冠军。"},
 {k:"2026-australia",y:2026,c:"au-1953",pal:"paper",st:"over",gp:"Australian Grand Prix",cn:"澳大利亚大奖赛",track:"Albert Park Circuit",tcn:"阿尔伯特公园",date:"8 March 2026",dcn:"2026 年 3 月 8 日",km:306.124,laps:58,line:"New rules, new cars, and a Mercedes one-two first time out.",story:"2026 年新规则下的第一场比赛，拉塞尔杆位取胜，安东内利第二，梅赛德斯在新时代开局包揽一二名。"},
@@ -158,7 +167,7 @@ const R=[
 {k:"2026-spain",y:2026,c:"es-2026",pal:"ochre",st:"classic",gp:"Spanish Grand Prix",cn:"西班牙大奖赛",track:"Madring",tcn:"马德里",date:"13 September 2026",dcn:"2026 年 9 月 13 日",km:308.524,laps:57,line:"The first Grand Prix on the new Madrid circuit.",story:"马德里新赛道 Madring 的第一场大奖赛，安东内利从第 2 位起跑取胜，维斯塔潘第二，杆位的诺里斯第三。"},
 {k:"2026-mexico",y:2026,c:"mx-1962",pal:"black",st:"board",gp:"Mexico City Grand Prix",cn:"墨西哥城大奖赛",track:"Autódromo Hermanos Rodríguez",tcn:"墨西哥城",date:"1 November 2026",dcn:"2026 年 11 月 1 日",km:305.354,laps:71,line:"Verstappen wins by 0.799 s; third place makes Antonelli the 2026 champion.",story:"维斯塔潘从第 5 位起跑，以 0.799 秒险胜汉密尔顿；安东内利拿到第三，提前四站锁定 2026 年世界冠军。"}];
 const RES=__RESULTS__;
-const RK=Object.keys(RES);
+const CAR=RES.__careers;delete RES.__careers;const RK=Object.keys(RES);
 R.forEach((r,i)=>{r.id=r.y+"-"+r.c;r.k=r.k||RK[i];const RS=RES[r.k];RS.st=RS.res.filter(x=>!/^(DNQ|DNPQ|DNS)$/.test(x.pos))});
 const MO={January:1,February:2,March:3,April:4,May:5,June:6,July:7,August:8,September:9,October:10,November:11,December:12},dk=r=>{const[d,m,y]=r.date.split(" ");return +y*1e4+MO[m]*100+ +d};R.sort((a,b)=>dk(a)-dk(b));R.forEach(r=>{if(R.filter(x=>x.id===r.id).length>1)r.id=r.k});
 
@@ -183,7 +192,7 @@ const line=isW?r.line:cl?`Started ${grid}, finished ${fin}`+(g>0?`: ${g} place${
 return {RS,win,isW,cl,fin,grid,tl,tv,pl,pv,line,g}};
 
 function poster(r,o){
-o=o||{};const [bg,ink,ac]=PAL[o.pal||r.pal],st=o.st||r.st,sig=(o.sig||"").trim(),t=T[r.c],s=subj(r,o),I=info(r,s),RS=I.RS;
+o=o||{};const [bg,ink,ac]=PAL[o.pal||r.pal],st=ST.some(x=>x[0]===o.st)?o.st:r.st,sig=(o.sig||"").trim(),t=T[r.c],s=subj(r,o),I=info(r,s),RS=I.RS;
 const F=`font-family="Archivo,'PingFang SC','Noto Sans SC',sans-serif"`;
 const tx=(x,y,sz,txt,{w=500,sw=100,fill=ink,a="start",op=1,ls=0,extra=""}={})=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${fill}" ${F} font-weight="${w}" style="font-stretch:${sw}%" text-anchor="${a}"${op<1?` opacity="${op}"`:""}${ls?` letter-spacing="${ls}"`:""} ${extra}>${esc(txt)}</text>`;
 const lab=(x,y,v,a="start")=>tx(x,y,14,v,{op:.62,a});
@@ -246,16 +255,38 @@ if(me)g+=`<rect x="${M}" y="${y.toFixed(1)}" width="${xR-M+10}" height="${rh.toF
 g+=tx(M+12,cy,fs,isNum(x.pos)?x.pos:x.pos,{w:800,fill:c,sw:88})+tx(M+64,cy,fs,x.ab||x.ln.slice(0,3).toUpperCase(),{w:800,fill:c,sw:100})+tx(M+130,cy,fs*.82,x.ln,{w:500,fill:c,sw:90})+tx(M+316,cy,fs*.74,x.t,{w:500,fill:c,sw:80,op:me?1:.7})
 +tx(xR,cy,fs*.82,i===0?"Leader":isNum(x.pos)?(x.gap?"+"+x.gap.replace("+",""):x.gl?"+"+x.gl+"L":""):(x.why||x.pos),{w:600,fill:c,sw:84,a:"end"})});
 body=hdr()+g+`<text transform="translate(${W-M+4} ${bot}) rotate(-90)" font-size="210" fill="${ink}" ${F} font-weight="900" style="font-stretch:100%" textLength="${bot-top}" lengthAdjust="spacingAndGlyphs">${yr}</text>`+data(986);
-}else if(st==="laps"){
-/* one cell per lap: filled = completed, accent = pit stop, empty = laps not run */
-const N=RS.laps,cols=N>60?12:10,rows=Math.ceil(N/cols),aw=W-2*M,ah=600,gap=6,cs=Math.min((aw-(cols-1)*gap)/cols,(ah-(rows-1)*gap)/rows),gw=cols*cs+(cols-1)*gap,x0=M,y0=196;
-let g="";for(let i=1;i<=N;i++){const c=(i-1)%cols,rr=Math.floor((i-1)/cols),x=x0+c*(cs+gap),y=y0+rr*(cs+gap),pit=s.pit.includes(i),done=i<=s.laps;
-g+=done?`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cs.toFixed(1)}" height="${cs.toFixed(1)}" fill="${pit?ac:ink}"/>`:`<rect x="${(x+1).toFixed(1)}" y="${(y+1).toFixed(1)}" width="${(cs-2).toFixed(1)}" height="${(cs-2).toFixed(1)}" fill="none" stroke="${ink}" stroke-width="1.5" opacity=".5"/>`;
-g+=tx(x+6,y+16,12,String(i),{w:600,fill:done?bg:ink,op:done?.9:.5})}
-const gh=rows*cs+(rows-1)*gap,ky=y0+gh+34;
-g+=`<rect x="${M}" y="${ky-11}" width="12" height="12" fill="${ink}"/>`+tx(M+20,ky,14,"Lap completed")+`<rect x="${M+160}" y="${ky-11}" width="12" height="12" fill="${ac}"/>`+tx(M+180,ky,14,"Pit stop")+(s.laps<N?`<rect x="${M+280}" y="${ky-10}" width="10" height="10" fill="none" stroke="${ink}" stroke-width="1.5"/>`+tx(M+298,ky,14,"Not run"):"");
-const tk=Math.min(250,(986-24)-(ky+20));
-body=hdr()+g+tx(M-5,962,tk,yr,{w:900,sw:100,extra:`textLength="${W-2*M+8}" lengthAdjust="spacingAndGlyphs"`})+data(986);
+}else if(st==="career"){
+/* the whole career as a season-by-season barcode; this race boxed in accent */
+const C=CAR[s.id],segs=C.s,ns=segs.length,flat=segs.flatMap(x=>[...x[1]]),ci=s.ci??-1;
+const starts=flat.filter(c=>c!=="X").length,k=flat.slice(0,ci+1).filter(c=>c!=="X").length,wins=flat.filter(c=>c==="W").length,pods=flat.filter(c=>c==="W"||c==="P").length;
+const [dy,dm,dd]=C.dob.split("-").map(Number),[rd,rm,ry]=r.date.split(" ");let age=+ry-dy;if(MO[rm]<dm||(MO[rm]===dm&&+rd<dd))age--;
+const first=s.n.slice(0,s.n.length-s.ln.length).trim(),ln=s.ln.replace(/ Jr\.$/,""),lsw=ln.length<=6?118:ln.length<=8?100:80;
+const mx=Math.max(16,...segs.map(x=>x[1].length)),gx=M+58,gw=W-M-gx,cw=gw/mx,rh=Math.min(58,580/ns),top=198+Math.max(0,(580-ns*rh)/2)-10,bh=Math.min(rh*.7,34),wd=Math.max(1.6,cw-3);
+let g="",idx=0;
+segs.forEach(([y,c],i)=>{const yy=top+i*rh,cur=y===r.y;g+=tx(M,yy+bh*.85,Math.min(14,rh*.55),String(y),{op:cur?1:.55,w:cur?800:500,fill:cur?ac:ink});
+[...c].forEach((ch,j)=>{const x=gx+j*cw,me=idx===ci,f=me?ac:ink,hh={W:bh,P:bh*.66,S:bh*.38,F:2.5}[ch],xs=Math.min(wd,bh*.5)*.8;
+if(hh)g+=`<rect x="${x.toFixed(1)}" y="${(yy+bh-hh).toFixed(1)}" width="${wd.toFixed(1)}" height="${hh.toFixed(1)}" fill="${f}"/>`;
+else if(ch==="D")g+=`<path d="M${(x+wd/2-xs/2).toFixed(1)} ${(yy+bh-xs).toFixed(1)}l${xs.toFixed(1)} ${xs.toFixed(1)}m0 ${(-xs).toFixed(1)}l${(-xs).toFixed(1)} ${xs.toFixed(1)}" stroke="${f}" stroke-width="1.6"/>`;
+else g+=`<circle cx="${(x+wd/2).toFixed(1)}" cy="${(yy+bh-1.5).toFixed(1)}" r="1.3" fill="${f}" opacity=".45"/>`;
+if(me)g+=`<rect x="${(x-3.5).toFixed(1)}" y="${(yy-4).toFixed(1)}" width="${(wd+7).toFixed(1)}" height="${(bh+8).toFixed(1)}" fill="none" stroke="${ac}" stroke-width="2.5"/>`;
+idx++})});
+const ly=top+ns*rh+16,lg=[["W","Win",bh],["P","Podium",bh*.66],["S","Points",bh*.38],["F","Finish",2.5]];
+g+=lg.map((q,i)=>`<rect x="${gx+i*120}" y="${(ly-Math.min(q[2],14)).toFixed(1)}" width="8" height="${Math.min(q[2],14).toFixed(1)}" fill="${ink}"/>`+tx(gx+i*120+14,ly,13,q[1],{op:.7})).join("")+`<path d="M${gx+480} ${ly-9}l8 8m0 -8l-8 8" stroke="${ink}" stroke-width="1.6"/>`+tx(gx+494,ly,13,"Retired",{op:.7})+`<rect x="${gx+580}" y="${ly-12}" width="12" height="13" fill="none" stroke="${ac}" stroke-width="2"/>`+tx(gx+598,ly,13,"This race",{op:.9,fill:ac,w:700});
+const sy=Math.max(ly+44,836),big=Math.min(120,960-sy-14);
+const st3=[[`Start · of ${starts}`,String(k)],[wins?`Wins · ${pods} podiums`:`Podiums · ${starts} starts`,String(wins||pods)],["Age on the day",String(age)]];
+g+=st3.map((q,i)=>lab(M+i*(W-2*M)/3,sy,q[0])+tx(M+i*(W-2*M)/3-4,sy+big*.86,big,q[1],{w:900,sw:88,fill:i===0?ac:ink})).join("");
+body=tx(M,84,22,first,{w:600})+tx(W-M,84,15,r.y+" "+r.gp,{a:"end",w:600})+tx(M-3,146,64,ln.toUpperCase(),{w:900,sw:lsw,ls:-1})+tx(W-M,146,15,`${segs[0][0]}–${segs[ns-1][0]} · ${ns} season${ns>1?"s":""}`,{a:"end",op:.7})+rule(166)+g+data(986);
+}else if(st==="mate"){
+/* head-to-head with the team-mate (or the winner, if no team-mate started) */
+const tm=RS.st.find(x=>x!==s&&x.t===s.t)||RS.st.find(x=>x!==s&&x.tf===s.tf),o2=tm||(s===RS.st[0]?RS.st[1]:RS.st[0]),rel=tm?"Team-mate":s===RS.st[0]?"Runner-up":"Winner";
+const cw2=(W-2*M)/2-24,cols=[[s,M,"Driver"],[o2,W/2+24,rel]];let g=`<rect x="${W/2-0.75}" y="198" width="1.5" height="640" fill="${ink}" opacity=".5"/>`+tx(W/2,190+330,15,"VS",{a:"middle",w:800,extra:`paint-order="stroke" stroke="${bg}" stroke-width="10"`});
+cols.forEach(([p,x,who2])=>{const me=p===s,ii=info(r,p),ln=p.ln.replace(/ Jr\.$/,"").toUpperCase(),est=ln.length*0.66*64,fit=est>cw2?` textLength="${cw2}" lengthAdjust="spacingAndGlyphs"`:"",f=me?ac:ink;
+g+=lab(x,222,who2)+tx(x,252,19,p.n.slice(0,p.n.length-p.ln.length).trim(),{w:600})+tx(x-2,318,64,ln,{w:900,sw:84,fill:f,extra:fit})+tx(x,348,15,p.t,{op:.7})
++lab(x,396,"Finish")+tx(x-6,560,190,ii.fin,{w:900,sw:ii.fin.length>3?62:84,fill:f,extra:ii.fin.length>3?` textLength="${cw2}" lengthAdjust="spacingAndGlyphs"`:""})
++[["Grid",ii.grid],[ii.tl,ii.tv],["Laps",`${p.laps} / ${RS.laps}`],[RS.pitdata?"Pit stops":"Points",RS.pitdata?(p.pit.length?`${p.pit.length} · lap ${p.pit.join(", ")}`:"0"):(p.pts||"0")]].map((q,i)=>lab(x,612+i*58,q[0])+tx(x,638+i*58,22,q[1],{w:600,sw:92})).join("")});
+const a1=RS.st.indexOf(s),a2=RS.st.indexOf(o2),d=Math.abs(a1-a2),ahead=a1<a2?s:o2;
+const verdict=`${ahead.ln.replace(/ Jr\.$/,"")} ahead${d>1?` by ${d} places`:""}`;
+body=hdr()+g+rule(866)+tx(M,948,56,verdict.toUpperCase(),{w:900,sw:84,fill:ahead===s?ac:ink,extra:verdict.length*34>W-2*M?`textLength="${W-2*M}" lengthAdjust="spacingAndGlyphs"`:""})+data(986);
 }else{
 /* grid-to-finish slope: every starter as a line, the chosen driver in accent */
 const L=RS.st,n=L.length,top=236,h=560,lx=M+46,rx=W-M-176,ry=i=>top+i*h/(n-1),mx=(lx+rx)/2;
@@ -277,14 +308,13 @@ const rack=document.getElementById("rack"),thumbs=document.getElementById("thumb
 let L=[],slides=[],tb=[],cur=-1,dlr=null;
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const cnStory=(r,s,I)=>I.isW?r.story:`${s.n} 从${I.grid==="—"?"维修区":"第 "+I.grid.replace("P","")+" 位"}起跑，`+(I.cl?`最终第 ${s.pos} 名`+(I.g>0?`，前进 ${I.g} 位`:I.g<0?`，后退 ${-I.g} 位`:"")+(s.pts&&+s.pts>0?`，拿到 ${s.pts} 分`:"")+"。":s.pos==="DNF"?`第 ${s.laps} 圈退赛（${s.why||"未完赛"}）。`:s.pos==="DSQ"?"后被取消成绩。":"未被列入完赛名次。");
-const cap=r=>{const o=opt(r),sv=o.st||r.st,p=o.pal||r.pal,s=subj(r,o),I=info(r,s);return `<p class="yr">${esc(r.dcn)} · ${esc(r.tcn)}</p><h2>${esc(r.cn)}</h2><p class="story">${esc(cnStory(r,s,I))}</p>${I.isW?"":`<p class="ctx">${esc(r.story)}</p>`}
-<div class="stat"><div><span>名次</span><b>${esc(I.fin)}</b></div><div><span>发车</span><b>${esc(I.grid)}</b></div><div><span>得分</span><b>${esc(s.pts||"0")}</b></div></div>
-<dl><dt>${I.isW?"用时":I.cl?"落后冠军":"退赛"}</dt><dd>${esc(I.tv)}</dd><dt>圈数</dt><dd>${s.laps} / ${I.RS.laps}</dd>${I.RS.pitdata?`<dt>进站</dt><dd>${s.pit.length?s.pit.length+" 次 · 第 "+s.pit.join("、")+" 圈":"未进站"}</dd>`:""}${s.cp?`<dt>积分榜</dt><dd>赛后第 ${esc(s.cp)} 位 · ${esc(s.cpp)} 分</dd>`:""}${I.isW?"":`<dt>冠军</dt><dd>${esc(I.win.n)}</dd>`}</dl>
-<div class="cz"><label class="lb" for="d-${r.id}">主角</label><div class="selw"><select class="dsel" id="d-${r.id}">${I.RS.st.map(x=>`<option value="${esc(x.id)}"${x===s?" selected":""}>${esc(isNum(x.pos)?"P"+x.pos:x.pos)}  ${esc(x.n)} · ${esc(x.tf)}</option>`).join("")}</select></div>
-<span class="lb">版式</span><div class="lay">${ST.map(([k,n])=>`<button data-st="${k}" aria-pressed="${k===sv}"><span class="pv"></span>${n}</button>`).join("")}</div>
-<span class="lb">配色</span><div class="sw">${Object.keys(PAL).map(k=>`<button data-pal="${k}" aria-pressed="${k===p}" aria-label="${PN[k]}" title="${PN[k]}" style="--g:${PAL[k][0]};--a:${PAL[k][2]};--k:${PAL[k][1]}"></button>`).join("")}</div>
-<label class="lb" for="sig-${r.id}">署名</label><input class="sig" id="sig-${r.id}" maxlength="18" placeholder="印在海报右下角" value="${esc(o.sig||"")}" autocomplete="off">
-<div class="acts"><button class="btn dl" data-f="png"${dlr?"":" hidden"}>下载海报</button><button class="lnk dl" data-f="svg"${dlr?"":" hidden"}>SVG</button><button class="lnk rs"${S.c[r.id]?"":" hidden"}>恢复原样</button></div><p class="msg" aria-live="polite"></p></div>`};
+const cap=r=>{const o=opt(r),sv=ST.some(x=>x[0]===o.st)?o.st:r.st,p=o.pal||r.pal,s=subj(r,o),I=info(r,s);return `<div class="hd"><p class="yr">${esc(r.dcn)} · ${esc(r.tcn)}</p><h2>${esc(r.cn)}</h2><p class="story">${esc(cnStory(r,s,I))}${I.isW?"":`本场冠军是 ${esc(I.win.n)}。`}</p>
+<div class="stat"><div><span>名次</span><b>${esc(I.fin)}</b></div><div><span>发车</span><b>${esc(I.grid)}</b></div><div><span>${I.isW?"用时":I.cl?"差距":"退赛"}</span><b class="sm">${esc(I.tv)}</b></div><div><span>得分</span><b>${esc(s.pts||"0")}</b></div></div></div>
+<div class="cz"><div class="selw"><select class="dsel" id="d-${r.id}" aria-label="海报主角">${I.RS.st.map(x=>`<option value="${esc(x.id)}"${x===s?" selected":""}>${esc(isNum(x.pos)?"P"+x.pos:x.pos)}  ${esc(x.n)} · ${esc(x.tf)}</option>`).join("")}</select></div>
+<div class="lay" role="group" aria-label="版式">${ST.map(([k,n])=>`<button data-st="${k}" aria-pressed="${k===sv}" title="${n}"><span class="pv"></span>${n}</button>`).join("")}</div>
+<div class="sw" role="group" aria-label="配色">${Object.keys(PAL).map(k=>`<button data-pal="${k}" aria-pressed="${k===p}" aria-label="${PN[k]}" title="${PN[k]}" style="--g:${PAL[k][0]};--a:${PAL[k][2]};--k:${PAL[k][1]}"></button>`).join("")}</div>
+<div class="acts"><input class="sig" id="sig-${r.id}" maxlength="18" placeholder="署名，印在海报右下角" value="${esc(o.sig||"")}" autocomplete="off" aria-label="署名"><button class="btn dl" data-f="png"${dlr?"":" hidden"}>下载</button></div>
+<div class="acts2"><button class="lnk dl" data-f="svg"${dlr?"":" hidden"}>下载 SVG</button><button class="lnk rs"${S.c[r.id]?"":" hidden"}>恢复原样</button><span class="msg" aria-live="polite"></span></div></div>`};
 const previews=i=>{const r=L[i],o=opt(r);slides[i]?.querySelectorAll(".lay button").forEach(b=>{b.querySelector(".pv").innerHTML=poster(r,{...o,st:b.dataset.st,sig:""}).replace(/class="trk" /,"")})};
 const paint=i=>{const r=L[i],sl=slides[i],svg=poster(r,opt(r));sl.querySelector(".poster").innerHTML=svg;tb[i].innerHTML=svg.replace(/class="trk" /,"")};
 const recap=i=>{const c=slides[i].querySelector(".cap"),f=document.activeElement&&c.contains(document.activeElement)?document.activeElement.className:"";c.innerHTML=cap(L[i]);if(f)c.querySelector("."+f.split(" ")[0])?.focus()};
