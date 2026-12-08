@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>大奖赛海报馆</title>
 <meta name="claude:search" content="A gallery of minimalist posters for 43 classic Formula 1 Grand Prix races from 1988 to 2026. Pick any driver in a race, not only the winner, and the poster shows their finish, grid slot, gap, pit-stop laps on a lap ruler and a grid-to-finish chart. Nine layouts including a timing tower and a lap grid, ten colourways and a signature line; save as a print-size PNG or SVG. Looks like a Swiss-style print shop or a rack of travel posters.">
-<style>@font-face{font-family:"F1B";src:local("Formula1 Display Bold"),local("Formula1-Display-Bold"),local("Formula1 Display-Bold"),local("Formula1 Display Black"),local("Formula1-Display-Black")}@font-face{font-family:"F1R";src:local("Formula1 Display Regular"),local("Formula1-Display-Regular"),local("Formula1 Display-Regular")}</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@1,125,300..900&amp;text=POSTERGALY%20&amp;display=swap" rel="stylesheet">
 <style id="ff">@font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;src:url(data:font/woff2;base64,__FONT__) format("woff2")}</style>
 <style>
 /* VOICE  hushed occasion: a print shop wall of race posters, design-led, little chrome
@@ -21,11 +21,8 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Archivo","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
 button,select,input{font:inherit;color:inherit}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(4vw,16px) 2px}
-.wm{margin:0;line-height:0}
-.wmk{display:block;height:clamp(18px,2.2vw,26px);width:auto}
-.wmt{display:none;font-family:"F1L","F1R";font-size:clamp(20px,2.4vw,30px);line-height:1;font-weight:400;letter-spacing:.01em}
-.wmt b{font-family:"F1B","F1L";font-weight:400}
-.wm.f1 .wmk{display:none}.wm.f1 .wmt{display:inline-block}
+.wm{margin:0;font-family:"Saira",Archivo,sans-serif;font-stretch:125%;font-style:italic;font-weight:300;font-size:clamp(20px,2.3vw,30px);line-height:1;letter-spacing:.005em;color:#15151e;white-space:nowrap}
+.wm b{font-weight:900;color:#e10600}
 .count{font-variant-numeric:tabular-nums;font-size:15px;color:var(--mute);white-space:nowrap}
 .rack{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .rack::-webkit-scrollbar{display:none}
@@ -108,7 +105,7 @@ main{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
 </style>
 </head>
 <body>
-<header class="top"><h1 class="wm"><svg class="wmk" viewBox="-14 -1 203.4 12" role="img" aria-label="Poster Gallery"><g transform="skewX(-14) translate(2.5 0)"><g fill="#e10600"><rect x="-13" y="0" width="9" height="2.2"/><rect x="-11" y="3.9" width="7" height="2.2"/><rect x="-9" y="7.8" width="5" height="2.2"/></g><g fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-linecap="butt"><path transform="translate(0.00 0)" d="M1.475 10 V4.875 A3.4 3.4 0 0 1 4.88 1.48 H8.625 A3.4 3.4 0 0 1 12.03 4.88 V3.0000000000000004 A3.4 3.4 0 0 1 8.62 6.40 H1.475" stroke-width="2.95"/><path transform="translate(15.20 0)" d="M1.475 4.875 A3.4 3.4 0 0 1 4.88 1.48 H8.625 A3.4 3.4 0 0 1 12.03 4.88 V5.125 A3.4 3.4 0 0 1 8.62 8.53 H4.875 A3.4 3.4 0 0 1 1.48 5.12 Z" stroke-width="2.95"/><path transform="translate(30.40 0)" d="M13.5 1.475 H4.875 A3.4 3.4 0 0 0 1.48 4.88 V1.9000000000000001 A3.4 3.4 0 0 0 4.88 5.30 H8.625 A3.4 3.4 0 0 1 12.03 8.70 V5.125 A3.4 3.4 0 0 1 8.62 8.53 H0" stroke-width="2.95"/><path transform="translate(45.60 0)" d="M0 1.475 H11.61 M5.805 1.475 V10" stroke-width="2.95"/><path transform="translate(58.91 0)" d="M11.61 1.475 H4.875 A3.4 3.4 0 0 0 1.48 4.88 V5.125 A3.4 3.4 0 0 0 4.88 8.53 H11.61 M1.475 5.3 H9.520199999999999" stroke-width="2.95"/><path transform="translate(72.22 0)" d="M1.475 10 V4.875 A3.4 3.4 0 0 1 4.88 1.48 H8.625 A3.4 3.4 0 0 1 12.03 4.88 V3.0000000000000004 A3.4 3.4 0 0 1 8.62 6.40 H1.475 M6.75 6.4 L12.025 8.325000000000001 V10" stroke-width="2.95"/><path transform="translate(90.82 0)" d="M13 0.875 H4.275 A3.4 3.4 0 0 0 0.88 4.28 V5.725 A3.4 3.4 0 0 0 4.28 9.12 H8.725 A3.4 3.4 0 0 0 12.12 5.72 V5.3 H6.5" stroke-width="1.75"/><path transform="translate(105.52 0)" d="M0.875 10 V4.275 A3.4 3.4 0 0 1 4.28 0.88 H8.725 A3.4 3.4 0 0 1 12.12 4.28 V10 M0.875 5.8 H12.125" stroke-width="1.75"/><path transform="translate(120.22 0)" d="M0.875 0 V5.725 A3.4 3.4 0 0 0 4.28 9.12 H11.18" stroke-width="1.75"/><path transform="translate(133.10 0)" d="M0.875 0 V5.725 A3.4 3.4 0 0 0 4.28 9.12 H11.18" stroke-width="1.75"/><path transform="translate(145.98 0)" d="M11.18 0.875 H4.275 A3.4 3.4 0 0 0 0.88 4.28 V5.725 A3.4 3.4 0 0 0 4.28 9.12 H11.18 M0.875 5.3 H9.167599999999998" stroke-width="1.75"/><path transform="translate(158.86 0)" d="M0.875 10 V4.275 A3.4 3.4 0 0 1 4.28 0.88 H8.725 A3.4 3.4 0 0 1 12.12 4.28 V3.0000000000000004 A3.4 3.4 0 0 1 8.72 6.40 H0.875 M6.5 6.4 L12.125 8.925 V10" stroke-width="1.75"/><path transform="translate(173.56 0)" d="M0.875 0 V1.6 A3.4 3.4 0 0 0 4.28 5.00 H6.904999999999999 A3.4 3.4 0 0 0 10.30 1.60 V0 M5.59 5 V10" stroke-width="1.75"/></g></g></svg><span class="wmt" aria-hidden="true"><b>POSTER</b> GALLERY</span></h1><span class="count" id="count"></span></header>
+<header class="top"><h1 class="wm"><b>POSTER</b> GALLERY</h1><span class="count" id="count"></span></header>
 <main>
 <div class="rack" id="rack" tabindex="0" aria-label="海报"></div>
 <div class="bar">
@@ -380,7 +377,6 @@ const hid=location.hash.slice(1);
 build();
 const hi=L.findIndex(r=>r.id===hid);
 if(hi>0)requestAnimationFrame(()=>{go(hi,1);setCur(hi)});
-document.fonts&&document.fonts.load('20px F1B').then(f=>{if(f.length&&document.fonts.check('20px F1B'))document.querySelector(".wm").classList.add("f1")}).catch(()=>{});
 const local={save:({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:"image/svg+xml"})),x=document.createElement("a");x.href=u;x.download=filename;document.body.append(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return Promise.resolve({status:"saved"})}};
 (async()=>{if(window.claude?.use){try{dlr=await window.claude.use("downloads")}catch(e){}}else dlr=local;if(dlr)document.querySelectorAll(".dl").forEach(b=>b.hidden=false)})();
 }

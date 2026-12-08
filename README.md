@@ -22,5 +22,5 @@
 
 - 比赛成绩：[F1DB](https://github.com/f1db/f1db)，CC BY 4.0
 - 赛道轮廓：[bacinger/f1-circuits](https://github.com/bacinger/f1-circuits)，MIT。轮廓为各赛道现行布局，与部分年份的实际布局略有出入
-- 字体：[Archivo](https://fonts.google.com/specimen/Archivo)，SIL Open Font License 1.1
+- 字体：海报用 [Archivo](https://fonts.google.com/specimen/Archivo)，标题用 [Saira](https://fonts.google.com/specimen/Saira)（从 Google Fonts 加载），均为 SIL Open Font License 1.1
 - 非官方作品，与 Formula 1 及各车队无关联。F1、FORMULA 1 等是 Formula One Licensing B.V. 的商标
