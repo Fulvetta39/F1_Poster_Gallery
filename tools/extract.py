@@ -21,7 +21,7 @@ for y,g in want:
         d=drv[x["driverId"]];c=con[x["constructorId"]];e=eng.get(x["engineManufacturerId"],{}).get("name","")
         team=c["name"] if (not e or e==c["name"]) else (f'{c["name"]}-{e[len(c["name"]):].strip()}' if e.startswith(c["name"]+" ") else f'{c["name"]}-{e}')
         L.append({"ab":d["abbreviation"],"id":x["driverId"],"n":d["firstName"]+" "+d["lastName"],"ln":d["lastName"],"no":x["driverNumber"],"t":team,"tf":c["name"],"pos":x["positionText"],"pn":int(x["positionNumber"]) if x["positionNumber"] else None,"grid":x["gridPositionText"] or "","laps":int(x["laps"] or 0),"time":x["time"] or "","gap":x["gap"] or "","gl":x["gapLaps"] or "","why":x["reasonRetired"] or "","pts":x["points"] or "","pit":stops.get(x["driverId"],[]),"cp":st.get(x["driverId"],("",""))[0],"cpp":st.get(x["driverId"],("",""))[1]})
-    out[f"{y}-{g}"]={"rid":rid,"laps":int(r["laps"]),"pitdata":bool(stops),"res":L}
+    out[f"{y}-{g}"]={"rid":rid,"rnd":int(r["round"]),"laps":int(r["laps"]),"pitdata":bool(stops),"res":L}
     w=L[0];print(y,g,r["circuitId"],r["laps"],r["distance"],r["date"],"|",*[f'{x["pos"]}:{x["n"]}({x["t"]},g{x["grid"]},{x["gap"] or x["time"]},{x["why"]},cp{x["cp"]}/{x["cpp"]})' for x in L[:4]],file=sys.stderr)
 
 # careers: one code per race entry, seasons split by "|"
@@ -56,4 +56,21 @@ for d,L in byd.items():
             if r["id"]==d: r["ci"]=idx.get(v["rid"])
 for v in out.values(): v.pop("rid",None)
 out["__careers"]=car
+# season points progression, one array per driver, one value per round
+yrs=sorted({y for y,g in want});sea={}
+for y in yrs:
+    rr=sorted([r for r in races.values() if int(r["year"])==y],key=lambda r:int(r["round"]))
+    ids=[r["id"] for r in rr];pos={i:k for k,i in enumerate(ids)}
+    D={}
+    for x in std:
+        if x["raceId"] in pos:
+            D.setdefault(x["driverId"],[None]*len(ids))[pos[x["raceId"]]]=float(x["points"] or 0)
+    for d,a in D.items():
+        last=0
+        for k in range(len(a)):
+            if a[k] is None: a[k]=last
+            last=a[k]
+        D[d]=[int(v) if v==int(v) else v for v in a]
+    sea[y]={"n":len(ids),"ln":{d:drv[d]["lastName"] for d in D},"p":D}
+out["__seasons"]=sea
 json.dump(out,open(sys.argv[2],"w"),ensure_ascii=False,separators=(",",":"))
